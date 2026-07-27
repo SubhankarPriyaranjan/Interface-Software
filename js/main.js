@@ -3,6 +3,117 @@
    Animations, Nav, Counters, FAQ, Pricing, Tabs
    ============================================ */
 
+/* ---- Hero Slider ---- */
+(function() {
+  var track = document.getElementById('heroSliderTrack');
+  if (!track) return;
+
+  var slides = track.querySelectorAll('.hero-slide');
+  var dots   = document.querySelectorAll('.hero-slider__dot');
+  var prevBtn = document.getElementById('sliderPrev');
+  var nextBtn = document.getElementById('sliderNext');
+  var progressBar = document.getElementById('sliderProgressBar');
+
+  var total    = slides.length;
+  var current  = 0;
+  var autoTimer = null;
+  var progressTimer = null;
+  var DURATION = 4500; // 4.5 seconds
+
+  function goTo(idx) {
+    var outSlide = slides[current];
+    if (outSlide) {
+      outSlide.classList.remove('active');
+      // Reset animated elements so they replay on next visit
+      var animEls = outSlide.querySelectorAll('.hero-slide__tag, .hero-slide__title, .hero-slide__desc, .hero-slide__meta, .hero-slide__actions');
+      animEls.forEach(function(el) {
+        el.style.animation = 'none';
+        el.offsetWidth; // force reflow
+        el.style.animation = '';
+      });
+    }
+    if (dots[current]) dots[current].classList.remove('active');
+    
+    current = (idx + total) % total;
+    
+    if (slides[current]) slides[current].classList.add('active');
+    if (dots[current]) dots[current].classList.add('active');
+    
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    startProgress();
+  }
+
+  function startProgress() {
+    if (progressBar) {
+      progressBar.style.transition = 'none';
+      progressBar.style.width = '0%';
+      // Force reflow
+      progressBar.offsetWidth;
+      progressBar.style.transition = 'width ' + DURATION + 'ms linear';
+      progressBar.style.width = '100%';
+    }
+  }
+
+  function startAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(function() { goTo(current + 1); }, DURATION);
+  }
+
+  function resetAuto() {
+    clearInterval(autoTimer);
+    startAuto();
+  }
+
+  // Init first slide
+  if (slides[0]) slides[0].classList.add('active');
+  if (dots[0]) dots[0].classList.add('active');
+  startProgress();
+  startAuto();
+
+  // Arrows
+  if (prevBtn) prevBtn.addEventListener('click', function(e) { e.stopPropagation(); goTo(current - 1); resetAuto(); });
+  if (nextBtn) nextBtn.addEventListener('click', function(e) { e.stopPropagation(); goTo(current + 1); resetAuto(); });
+
+  // Dots
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function(e) {
+      e.stopPropagation();
+      goTo(parseInt(dot.getAttribute('data-index')));
+      resetAuto();
+    });
+  });
+
+  // Click on slide bg → navigate to explore page
+  slides.forEach(function(slide) {
+    slide.addEventListener('click', function(e) {
+      // Only navigate if not clicking on buttons/anchors
+      if (!e.target.closest('a') && !e.target.closest('button')) {
+        var href = slide.getAttribute('data-href');
+        if (href) window.location.href = href;
+      }
+    });
+  });
+
+  // Keyboard support
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft')  { goTo(current - 1); resetAuto(); }
+    if (e.key === 'ArrowRight') { goTo(current + 1); resetAuto(); }
+  });
+
+  // Touch / swipe support
+  var touchStartX = 0;
+  track.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function(e) {
+    var diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      diff > 0 ? goTo(current + 1) : goTo(current - 1);
+      resetAuto();
+    }
+  }, { passive: true });
+
+  // (Pause on hover removed to prevent autoscroll from stopping when mouse rests on screen)
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ---- Active Nav Link ----

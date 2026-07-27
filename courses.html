@@ -68,15 +68,45 @@
 
     <div class="courses-content">
 
-      <!-- Billing Toggle -->
-      <div class="plan-toggle">
-        <span class="toggle-label active" id="toggleMonthly">Monthly</span>
-        <div class="toggle-wrap" id="billingToggle">
-          <div class="toggle-knob"></div>
-        </div>
-        <span class="toggle-label" id="toggleYearly">Yearly</span>
-        <span class="save-badge">Save 30%</span>
-      </div>
+      <!-- ============================================
+           COURSE PRICE CONSTANTS
+           To change price/discount, edit values below:
+           discountPct: 0 = no discount shown
+           discountPct: 20 = 20% off shown with strikethrough
+           ============================================ -->
+      <script>
+        const COURSES = [
+          { id: 'java-core',   price: 14999, discountPct: 20 },
+          { id: 'java-spring', price: 24999, discountPct: 15 },
+          { id: 'java-ai',     price: 34999, discountPct: 10 }
+        ];
+
+        function formatINR(n) {
+          return n.toLocaleString('en-IN');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+          COURSES.forEach(function(course) {
+            var finalPrice = Math.round(course.price * (1 - course.discountPct / 100));
+            var priceNumEl = document.getElementById('price-num-' + course.id);
+            var priceOrigEl = document.getElementById('price-orig-' + course.id);
+            var discBadgeEl = document.getElementById('disc-badge-' + course.id);
+
+            if (priceNumEl) priceNumEl.textContent = formatINR(finalPrice);
+
+            if (course.discountPct > 0) {
+              if (priceOrigEl) {
+                priceOrigEl.textContent = '₹' + formatINR(course.price);
+                priceOrigEl.style.display = 'inline';
+              }
+              if (discBadgeEl) {
+                discBadgeEl.textContent = course.discountPct + '% OFF';
+                discBadgeEl.style.display = 'inline-flex';
+              }
+            }
+          });
+        });
+      </script>
 
       <!-- Plans Grid -->
       <div class="plans-grid">
@@ -86,16 +116,22 @@
           <div class="plan-name">Starter</div>
           <div class="plan-title">Java Core</div>
           <div class="plan-price">
-            <span class="price-currency">₹</span>
-            <span class="price-num" data-monthly="4,999" data-yearly="3,499">4,999</span>
-            <span class="price-period">/month</span>
+            <div class="plan-price__top">
+              <span class="price-currency">₹</span>
+              <span class="price-num" id="price-num-java-core">14,999</span>
+            </div>
+            <div class="plan-price__sub">
+              <span class="price-original" id="price-orig-java-core" style="display:none"></span>
+              <span class="price-discount-badge" id="disc-badge-java-core" style="display:none"></span>
+              <span class="price-period">one-time fee</span>
+            </div>
           </div>
           <p class="plan-desc">Perfect if you're starting fresh with zero prior coding experience. Build a rock-solid
             Java foundation.</p>
           <div class="plan-divider"></div>
           <ul class="plan-features">
-            <li><span class="feat-icon">✓</span>Java syntax & OOP fundamentals</li>
-            <li><span class="feat-icon">✓</span>Collections, generics & exceptions</li>
+            <li><span class="feat-icon">✓</span>Java syntax &amp; OOP fundamentals</li>
+            <li><span class="feat-icon">✓</span>Collections, generics &amp; exceptions</li>
             <li><span class="feat-icon">✓</span>File I/O and basic data structures</li>
             <li><span class="feat-icon">✓</span>2 live projects on GitHub</li>
             <li><span class="feat-icon">✓</span>Certificate of completion</li>
@@ -120,9 +156,15 @@
           <div class="plan-name">Professional</div>
           <div class="plan-title">Java + Spring</div>
           <div class="plan-price">
-            <span class="price-currency">₹</span>
-            <span class="price-num" data-monthly="8,999" data-yearly="6,299">8,999</span>
-            <span class="price-period">/month</span>
+            <div class="plan-price__top">
+              <span class="price-currency">₹</span>
+              <span class="price-num" id="price-num-java-spring">24,999</span>
+            </div>
+            <div class="plan-price__sub">
+              <span class="price-original" id="price-orig-java-spring" style="display:none"></span>
+              <span class="price-discount-badge" id="disc-badge-java-spring" style="display:none"></span>
+              <span class="price-period">one-time fee</span>
+            </div>
           </div>
           <p class="plan-desc">The complete enterprise Java stack. Servlets to Spring Boot REST APIs. This is what
             companies hire for.</p>
@@ -130,7 +172,7 @@
           <ul class="plan-features">
             <li><span class="feat-icon">✓</span>Everything in Java Core</li>
             <li><span class="feat-icon">✓</span>Java Advanced (streams, threads, JVM)</li>
-            <li><span class="feat-icon">✓</span>Servlets & JSP deep dive</li>
+            <li><span class="feat-icon">✓</span>Servlets &amp; JSP deep dive</li>
             <li><span class="feat-icon">✓</span>Spring Boot REST API development</li>
             <li><span class="feat-icon">✓</span>MySQL + JPA/Hibernate integration</li>
             <li><span class="feat-icon">✓</span>5 real-world projects on GitHub</li>
@@ -153,9 +195,15 @@
           <div class="plan-name">Elite</div>
           <div class="plan-title">Java + AI</div>
           <div class="plan-price">
-            <span class="price-currency">₹</span>
-            <span class="price-num" data-monthly="12,999" data-yearly="9,099">12,999</span>
-            <span class="price-period">/month</span>
+            <div class="plan-price__top">
+              <span class="price-currency">₹</span>
+              <span class="price-num" id="price-num-java-ai">34,999</span>
+            </div>
+            <div class="plan-price__sub">
+              <span class="price-original" id="price-orig-java-ai" style="display:none"></span>
+              <span class="price-discount-badge" id="disc-badge-java-ai" style="display:none"></span>
+              <span class="price-period">one-time fee</span>
+            </div>
           </div>
           <p class="plan-desc">The future-ready track. Full Spring stack + AI API integrations, LLM-powered apps, and
             deployment.</p>
@@ -163,9 +211,9 @@
           <ul class="plan-features">
             <li><span class="feat-icon">✓</span>Everything in Java + Spring</li>
             <li><span class="feat-icon">✓</span>AI / ML concepts for Java devs</li>
-            <li><span class="feat-icon">✓</span>OpenAI & Gemini API integration</li>
+            <li><span class="feat-icon">✓</span>OpenAI &amp; Gemini API integration</li>
             <li><span class="feat-icon">✓</span>Build LLM-powered REST services</li>
-            <li><span class="feat-icon">✓</span>Docker & cloud deployment basics</li>
+            <li><span class="feat-icon">✓</span>Docker &amp; cloud deployment basics</li>
             <li><span class="feat-icon">✓</span>8+ projects including AI capstone</li>
             <li><span class="feat-icon">✓</span>Priority 1-on-1 mentoring</li>
           </ul>

@@ -43,56 +43,169 @@
     </div>
   </nav>
   <div class="nav-overlay" id="navOverlay"></div>
+  <!-- ===== HERO SLIDER ===== -->
+  <section class="hero-slider" id="home" aria-label="Featured Courses Showcase">
 
+    <!-- Slides -->
+    <div class="hero-slider__track" id="heroSliderTrack">
 
-  <!-- ===== HERO SECTION ===== -->
-  <section class="hero" id="home">
-    <div class="hero__bg-shapes">
-      <div class="shape shape--1"></div>
-      <div class="shape shape--2"></div>
-      <div class="shape shape--3"></div>
-      <div class="hero__particles"></div>
-    </div>
-
-    <!-- Floating Code Snippet -->
-    <div class="hero__floating-code">
-      <span class="code-comment">// Welcome to ISA</span><br>
-      <span class="code-keyword">public class</span> Future {<br>
-      &nbsp;&nbsp;<span class="code-keyword">public static void</span> main() {<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"Hello, Developer!"</span><br>
-      &nbsp;&nbsp;&nbsp;&nbsp;);<br>
-      &nbsp;&nbsp;}<br>
-      }
-    </div>
-
-    <div class="hero__content">
-      <div class="hero__badge">
-        <span class="hero__badge-dot"></span>
-        Since 2001 — 24+ Years of Excellence
+      <!-- Slide 1: Generative AI -->
+      <div class="hero-slide" data-href="explore-genai.html">
+        <div class="hero-slide__bg" style="background-image:url('Asset/course_genai.png')"></div>
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__tag">🔥 Trending Technology</div>
+          <h1 class="hero-slide__title">Generative AI</h1>
+          <p class="hero-slide__desc">Build intelligent apps with LLMs, ChatGPT, Google Gemini &amp; Stable Diffusion.
+            The most in-demand skill of the decade — and you can start learning it today.</p>
+          <!-- <div class="hero-slide__meta">
+            <span class="hero-slide__chip">🎯 Advanced Level</span>
+            <span class="hero-slide__chip">💰 ₹12–40 LPA</span>
+            <span class="hero-slide__chip">⚡ Extremely High Demand</span>
+          </div> -->
+          <div class="hero-slide__actions">
+            <a href="explore-genai.html" class="hero-slide__btn hero-slide__btn--primary">Explore →</a>
+            <!-- <a href="courses.html" class="hero-slide__btn hero-slide__btn--outline">View Java + AI Course</a> -->
+          </div>
+        </div>
       </div>
-      <h1 class="hero__title">
-        Master Java.<br>
-        <span class="hero__title-highlight">Shape Your Future.</span>
-      </h1>
-      <p class="hero__subtitle">
-        Join Odisha's most trusted software training academy. Learn from industry experts, build real-world projects,
-        and launch your tech career with confidence.
-      </p>
-      <div class="hero__cta">
-        <a href="courses.html" class="btn btn--primary btn--large">
-          Explore Courses
-          <span class="btn__arrow">
-            <svg viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z">
-              </path>
-            </svg>
-          </span>
-        </a>
-        <a href="about.html" class="btn btn--secondary btn--large">Learn More</a>
+
+      <!-- Slide 2: Mobile App Dev -->
+      <div class="hero-slide" data-href="explore-mobile.html">
+        <div class="hero-slide__bg" style="background-image:url('Asset/course_mobile.png')"></div>
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__tag">📱 4 Billion Users — Build for Them</div>
+          <h1 class="hero-slide__title">Mobile App Development</h1>
+          <p class="hero-slide__desc">Create stunning Android &amp; iOS apps with Kotlin, Flutter &amp; React Native.
+            One skill, two platforms, millions of potential users — the most direct path to global reach.</p>
+          <!-- <div class="hero-slide__meta">
+            <span class="hero-slide__chip">🎯 Beginner to Advanced</span>
+            <span class="hero-slide__chip">💰 ₹8–30 LPA</span>
+            <span class="hero-slide__chip">📱 Android &amp; iOS</span>
+          </div> -->
+          <div class="hero-slide__actions">
+            <a href="explore-mobile.html" class="hero-slide__btn hero-slide__btn--primary">Explore →</a>
+            <!-- <a href="courses.html" class="hero-slide__btn hero-slide__btn--outline">View Java Courses</a> -->
+          </div>
+        </div>
       </div>
+
+      <!-- Slide 3: Cloud Computing -->
+      <div class="hero-slide" data-href="explore-cloud.html">
+        <div class="hero-slide__bg" style="background-image:url('Asset/course_cloud.png')"></div>
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__tag">☁️ 94% of Enterprises Use Cloud</div>
+          <h1 class="hero-slide__title">Cloud Computing</h1>
+          <p class="hero-slide__desc">Master AWS, Azure &amp; Google Cloud. Deploy scalable applications that serve
+            millions — the infrastructure knowledge that separates junior developers from senior engineers.</p>
+          <!-- <div class="hero-slide__meta">
+            <span class="hero-slide__chip">🎯 Intermediate Level</span>
+            <span class="hero-slide__chip">💰 ₹10–35 LPA</span>
+            <span class="hero-slide__chip">☁️ AWS, Azure &amp; GCP</span>
+          </div> -->
+          <div class="hero-slide__actions">
+            <a href="explore-cloud.html" class="hero-slide__btn hero-slide__btn--primary">Explore →</a>
+            <!-- <a href="courses.html" class="hero-slide__btn hero-slide__btn--outline">View Java + AI Course</a> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Cybersecurity -->
+      <div class="hero-slide" data-href="explore-cybersecurity.html">
+        <div class="hero-slide__bg" style="background-image:url('Asset/course_cybersecurity.png')"></div>
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__tag">🛡️ 3.5 Million Unfilled Jobs Worldwide</div>
+          <h1 class="hero-slide__title">Cybersecurity</h1>
+          <p class="hero-slide__desc">Protect the digital world from ever-growing threats. Ethical hacking, penetration
+            testing, and digital defense — a career with zero unemployment and explosive salary growth.</p>
+          <!-- <div class="hero-slide__meta">
+            <span class="hero-slide__chip">🎯 All Skill Levels</span>
+            <span class="hero-slide__chip">💰 ₹10–45 LPA</span>
+            <span class="hero-slide__chip">🛡️ Ethical Hacking</span>
+          </div> -->
+          <div class="hero-slide__actions">
+            <a href="explore-cybersecurity.html" class="hero-slide__btn hero-slide__btn--primary">Explore →</a>
+            <!-- <a href="courses.html" class="hero-slide__btn hero-slide__btn--outline">View Java Courses</a> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Data Science -->
+      <div class="hero-slide" data-href="explore-datascience.html">
+        <div class="hero-slide__bg" style="background-image:url('Asset/course_datascience.png')"></div>
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__tag">📊 #1 Job of the 21st Century</div>
+          <h1 class="hero-slide__title">Data Science</h1>
+          <p class="hero-slide__desc">Turn raw data into powerful decisions. Python, Machine Learning, and AI analytics
+            — the skills that drive business intelligence at every major company on Earth.</p>
+          <!-- <div class="hero-slide__meta">
+            <span class="hero-slide__chip">🎯 Beginner Friendly</span>
+            <span class="hero-slide__chip">💰 ₹8–40 LPA</span>
+            <span class="hero-slide__chip">📊 Python &amp; ML</span>
+          </div> -->
+          <div class="hero-slide__actions">
+            <a href="explore-datascience.html" class="hero-slide__btn hero-slide__btn--primary">Explore →</a>
+            <!-- <a href="courses.html" class="hero-slide__btn hero-slide__btn--outline">View Java + AI Course</a> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Full Stack Web Dev -->
+      <div class="hero-slide" data-href="explore-webdev.html">
+        <div class="hero-slide__bg" style="background-image:url('Asset/course_webdev.png')"></div>
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__tag">💻 Most Hired Tech Role Globally</div>
+          <h1 class="hero-slide__title">Full Stack Web Dev</h1>
+          <p class="hero-slide__desc">Build complete web applications from frontend to database. React, Spring Boot,
+            Node.js — own the entire product and become the developer every company wants to hire.</p>
+          <!-- <div class="hero-slide__meta">
+            <span class="hero-slide__chip">🎯 Beginner to Pro</span>
+            <span class="hero-slide__chip">💰 ₹8–35 LPA</span>
+            <span class="hero-slide__chip">💻 Frontend + Backend</span>
+          </div> -->
+          <div class="hero-slide__actions">
+            <a href="explore-webdev.html" class="hero-slide__btn hero-slide__btn--primary">Explore →</a>
+            <!-- <a href="courses.html" class="hero-slide__btn hero-slide__btn--outline">View Java Courses</a> -->
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end track -->
+
+    <!-- Left / Right Arrows -->
+    <button class="hero-slider__arrow hero-slider__arrow--prev" id="sliderPrev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="hero-slider__arrow hero-slider__arrow--next" id="sliderNext" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Dot Indicators -->
+    <div class="hero-slider__dots" id="sliderDots">
+      <button class="hero-slider__dot active" data-index="0" aria-label="Slide 1"></button>
+      <button class="hero-slider__dot" data-index="1" aria-label="Slide 2"></button>
+      <button class="hero-slider__dot" data-index="2" aria-label="Slide 3"></button>
+      <button class="hero-slider__dot" data-index="3" aria-label="Slide 4"></button>
+      <button class="hero-slider__dot" data-index="4" aria-label="Slide 5"></button>
+      <button class="hero-slider__dot" data-index="5" aria-label="Slide 6"></button>
     </div>
+
+    <!-- Progress Bar -->
+    <div class="hero-slider__progress">
+      <div class="hero-slider__progress-bar" id="sliderProgressBar"></div>
+    </div>
+
   </section>
 
 
@@ -107,7 +220,7 @@
         </div>
         <div class="stat-card reveal reveal-delay-2">
           <div class="stat-card__icon">👨‍💻</div>
-          <div class="stat-card__number" data-count="10000" data-suffix="+">0</div>
+          <div class="stat-card__number" data-count="20000" data-suffix="+">0</div>
           <div class="stat-card__label">Students Trained</div>
         </div>
         <div class="stat-card reveal reveal-delay-3">
@@ -264,7 +377,7 @@
     <div class="container">
       <div class="cta-banner reveal reveal--scale">
         <h2 class="cta-banner__title">Ready to Start Your Java Journey?</h2>
-        <p class="cta-banner__subtitle">Join 10,000+ successful developers who started right here. Enroll today and
+        <p class="cta-banner__subtitle">Join 20,000+ successful developers who started right here. Enroll today and
           build the future you deserve.</p>
         <a href="courses.html" class="btn btn--white btn--large">
           Explore Courses
@@ -287,8 +400,10 @@
       <div class="footer__grid">
         <div>
           <div class="footer__logo">
-            <div class="footer__logo-icon">ISA</div>
-            Interface Software Academy
+            <a href="index.html" class="navbar__logo">
+              <img src="Asset/interface_logo.png" alt="Interface Software Academy Logo" class="navbar__logo-icon">
+              <span>Interface Software Academy</span>
+            </a>
           </div>
           <p class="footer__brand-desc">
             Odisha's premier software training academy since 2001. We build careers through industry-focused Java
