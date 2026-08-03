@@ -1,0 +1,11 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Disallow administrative or private intern links if any
+Disallow: /api/
+Disallow: /private/
+
+# Sitemap Location
+Sitemap: https://infasoacademy.com/sitemap.xml
+Sitemap: https://www.infasoacademy.com/sitemap.xml

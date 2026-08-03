@@ -73,10 +73,10 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© 2001–{currentYear} Interface Software Academy. All rights reserved.</p>
+          <p>© 2001–{currentYear} Interface Software Academy (Infaso Academy — infasoacademy.com). All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="/" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-            <Link to="/" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
+            <Link to="/internship/terms" className="hover:text-slate-300 transition-colors">Privacy Policy & Terms</Link>
+            <Link to="/internship" className="hover:text-slate-300 transition-colors">Tech Internship Portal</Link>
           </div>
         </div>
       </div>
