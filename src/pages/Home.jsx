@@ -1,131 +1,66 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import HeroSlider from '../components/HeroSlider';
+import CourseCard from '../components/CourseCard';
 import CounterSection from '../components/CounterSection';
 import StudentStories from '../components/StudentStories';
 import FaqSection from '../components/FaqSection';
 import PillButton from '../components/PillButton';
-import { LEARNING_METHODOLOGY } from '../constants/data';
-import { CheckCircle2, Award, Code, Users, ArrowRight, ShieldCheck, Terminal, GraduationCap } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 export default function Home() {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    course: 'Generative AI Masterclass',
+    message: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleInquirySubmit = (e) => {
+    e.preventDefault();
+
+    const targetEmail = 'peopleoperation@infasoacademy.com';
+
+    // Subject is strictly the Course Name
+    const emailSubject = formData.course;
+
+    // Professional email body layout as requested
+    const emailBody = `Hi, I am ${formData.name || '[Your Name]'}
+
+I want to access your course and want to know more about the details for "${formData.course}".
+
+${formData.message}
+
+Thanks & Regards,
+Name: ${formData.name || '[Your Name]'}
+Mobile: ${formData.phone || '[Your Mobile Number]'}`;
+
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      // Mobile: Open native mail app using mailto protocol
+      const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      window.location.href = mailtoUrl;
+    } else {
+      // Desktop: Open Gmail web composer directly
+      const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      window.open(gmailWebUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Hero Slider */}
+    <div className="space-y-0">
+      {/* Hero Section */}
       <HeroSlider />
 
-      {/* Stats Counter Section */}
+      {/* Counter Statistics */}
       <CounterSection />
 
-      {/* Replaced Section: Training Methodology & Learning Ecosystem */}
-      <section className="py-24 bg-white border-t border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-4 mb-16 max-w-3xl mx-auto">
-            <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#6C63FF]/10 text-[#6C63FF] border border-[#6C63FF]/20 inline-block">
-              ⚙️ Industry Learning Ecosystem
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900 tracking-tight">
-              How We Turn Students into Enterprise Developers
-            </h2>
-            <p className="text-slate-600 text-base leading-relaxed">
-              Our proven 4-stage practical ecosystem ensures you build real-world software architecture rather than just watching tutorials.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {LEARNING_METHODOLOGY.map((step) => (
-              <div
-                key={step.step}
-                className="bg-slate-50 border border-slate-200 p-8 rounded-3xl space-y-4 relative group shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#6C63FF]/40"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-4xl">{step.icon}</span>
-                  <span className="text-2xl font-extrabold font-heading text-slate-300 group-hover:text-[#6C63FF] transition-colors">
-                    {step.step}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold font-heading text-slate-900">
-                  {step.title}
-                </h3>
-
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-14 text-center">
-            <PillButton to="/courses" variant="dark">
-              Explore All Courses & Pricing
-            </PillButton>
-          </div>
-        </div>
-      </section>
-
-      {/* Founder Highlight / Intro Banner */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Image Graphic */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-white">
-                <img
-                  src="/Asset/founder_image.png"
-                  alt="Mr. P.K. Dixit"
-                  className="w-full h-auto object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <p className="font-bold text-xl font-heading">Mr. Prasanna Kumar Dixit</p>
-                  <p className="text-emerald-400 text-xs font-bold uppercase tracking-wider">Founder & Managing Director</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Text Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#6C63FF]/10 text-[#6C63FF] border border-[#6C63FF]/20 inline-block">
-                ✨ Odisha's #1 Java & Tech Academy
-              </span>
-
-              <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900 leading-tight">
-                24+ Years of Nurturing Top Engineering Talent
-              </h2>
-
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-sans">
-                Founded in 2001 by <strong className="text-slate-900 font-bold">Mr. P.K. Dixit</strong>, Interface Software Academy has trained over 10,000+ software engineers across Odisha and India. We focus on real-world hands-on coding, enterprise architecture, and career-ready skills.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                  <CheckCircle2 className="w-5 h-5 text-[#6C63FF] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-slate-900 font-bold text-sm">Industry Standard Curriculum</h4>
-                    <p className="text-slate-500 text-xs mt-1">Updated continuously to reflect real enterprise requirements.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                  <CheckCircle2 className="w-5 h-5 text-[#6C63FF] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-slate-900 font-bold text-sm">Live Hands-on Projects</h4>
-                    <p className="text-slate-500 text-xs mt-1">Build production applications from scratch with mentor guidance.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <PillButton to="/about" variant="dark">
-                  Read Our Full Story
-                </PillButton>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Student Stories / Marquee Testimonials */}
+      {/* Student Stories */}
       <StudentStories />
 
       {/* FAQ Section */}
@@ -167,21 +102,29 @@ export default function Home() {
 
             {/* Quick Contact Form */}
             <div className="lg:col-span-7 bg-slate-50 border border-slate-200 p-8 rounded-3xl shadow-xl">
-              <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+              <form onSubmit={handleInquirySubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
                     <input
                       type="text"
+                      name="name"
+                      required
                       placeholder="e.g. Rahul Sharma"
+                      value={formData.name}
+                      onChange={handleChange}
                       className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6C63FF] font-medium"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
                     <input
                       type="tel"
-                      placeholder="e.g. +91 9876543210"
+                      name="phone"
+                      required
+                      placeholder="e.g. 9876543210"
+                      value={formData.phone}
+                      onChange={handleChange}
                       className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6C63FF] font-medium"
                     />
                   </div>
@@ -189,30 +132,43 @@ export default function Home() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Course Interested In</label>
-                  <select className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:border-[#6C63FF] font-medium">
-                    <option>Generative AI Masterclass</option>
-                    <option>Full Stack Web Development</option>
-                    <option>Data Science & Machine Learning</option>
-                    <option>Cybersecurity & Ethical Hacking</option>
-                    <option>Cloud Computing & AWS</option>
-                    <option>Mobile App Development</option>
-                    <option>Core Java / Advanced Java</option>
+                  <select
+                    name="course"
+                    value={formData.course}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:border-[#6C63FF] font-medium cursor-pointer"
+                  >
+                    <option value="Generative AI Masterclass">Generative AI Masterclass</option>
+                    <option value="Full Stack Web Development">Full Stack Web Development</option>
+                    <option value="Data Science & Machine Learning">Data Science & Machine Learning</option>
+                    <option value="Cybersecurity & Ethical Hacking">Cybersecurity & Ethical Hacking</option>
+                    <option value="Cloud Computing & AWS">Cloud Computing & AWS</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="Core Java / Advanced Java">Core Java / Advanced Java</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Message (Optional)</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Message *</label>
                   <textarea
+                    name="message"
+                    required
                     rows={4}
-                    placeholder="Tell us about your background or inquiry..."
+                    placeholder="Tell us about your background or specific questions..."
+                    value={formData.message}
+                    onChange={handleChange}
                     className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#6C63FF] font-medium"
                   />
                 </div>
 
                 <div className="pt-2">
-                  <PillButton onClick={() => alert('Inquiry submitted successfully! Our counselor will reach out to you shortly.')} variant="dark" className="w-full justify-center">
-                    Submit Inquiry
-                  </PillButton>
+                  <button
+                    type="submit"
+                    className="w-full py-4 bg-slate-950 hover:bg-slate-800 text-white font-bold rounded-2xl text-base transition-all duration-300 flex items-center justify-center gap-3 shadow-xl hover:shadow-2xl border border-slate-800 group cursor-pointer"
+                  >
+                    <span>Send Inquiry</span>
+                    <Send size={16} className="group-hover:translate-x-1 transition-transform" />
+                  </button>
                 </div>
               </form>
             </div>

@@ -12,12 +12,16 @@ import ExploreDataScience from './pages/ExploreDataScience';
 import ExploreCybersecurity from './pages/ExploreCybersecurity';
 import ExploreCloud from './pages/ExploreCloud';
 import ExploreMobile from './pages/ExploreMobile';
+
 import Internship from './internship/InternshipPage';
+import InternshipSignup from './internship/InternshipSignup';
+import InternshipLogin from './internship/InternshipLogin';
+import InternshipTerms from './internship/InternshipTerms';
 import InternshipNavbar from './internship/InternshipNavbar';
 
 export default function App() {
   const location = useLocation();
-  const isInternship = location.pathname === '/internship';
+  const isInternship = location.pathname.startsWith('/internship');
 
   return (
     <div className="flex flex-col min-h-screen bg-[#0B0F19] text-[#E2E8F0] font-sans antialiased">
@@ -30,6 +34,9 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/internship" element={<Internship />} />
+          <Route path="/internship/signup" element={<InternshipSignup />} />
+          <Route path="/internship/login" element={<InternshipLogin />} />
+          <Route path="/internship/terms" element={<InternshipTerms />} />
           <Route path="/explore-genai" element={<ExploreGenAI />} />
           <Route path="/explore-webdev" element={<ExploreWebDev />} />
           <Route path="/explore-datascience" element={<ExploreDataScience />} />
