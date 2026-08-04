@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Terminal, Mail, Lock, LogIn, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import SEO from '../components/SEO';
 
 export default function InternshipLogin() {
   const navigate = useNavigate();
@@ -28,6 +29,12 @@ export default function InternshipLogin() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pt-28 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans flex items-center justify-center">
+      <SEO
+        title="Intern Portal Sign In | Interface Software Academy — Infaso Academy"
+        description="Sign in to your tech internship portal at Interface Software Academy (Infaso Academy), Bhubaneswar."
+        keywords="intern login, infaso academy login, interface software portal login, bhubaneswar tech internship portal"
+        canonicalUrl="https://infasoacademy.com/internship/login"
+      />
       {/* Background Matrix/Grid Overlay matching Coming Soon page design */}
       <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-[#6C63FF]/15 via-purple-500/10 to-teal-400/15 rounded-full blur-3xl pointer-events-none" />
@@ -152,6 +159,21 @@ export default function InternshipLogin() {
           </form>
         )}
 
+      </div>
+
+      {/* Bottom Right Corner Developer Credit */}
+      <div className="absolute bottom-4 right-6 z-10 text-right text-xs text-slate-500">
+        <span>
+          Develop solely by{' '}
+          <a
+            href="https://www.linkedin.com/in/subhankar-priyaranjan-rout-606a211a2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#6C63FF] hover:text-[#5b52e0] font-semibold underline underline-offset-2 transition-colors"
+          >
+            Subhankar Priyaranjan
+          </a>
+        </span>
       </div>
     </div>
   );

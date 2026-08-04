@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Terminal, ShieldCheck, CheckCircle2, FileText, ArrowRight, AlertTriangle, Scale, Lock, DollarSign, Clock, Award, Check } from 'lucide-react';
+import SEO from '../components/SEO';
 
 export default function InternshipTerms() {
   const navigate = useNavigate();
@@ -13,6 +14,12 @@ export default function InternshipTerms() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pt-28 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
+      <SEO
+        title="Internship Terms & Policies | Interface Software Academy — Infaso Academy"
+        description="Review official rules, policies, code standards, and certification criteria for Interface Software Academy (Infaso Academy) Tech Internship Program."
+        keywords="internship terms, infaso academy policy, interface software terms and conditions"
+        canonicalUrl="https://infasoacademy.com/internship/terms"
+      />
       {/* Background Matrix/Grid Overlay matching Coming Soon & Internship Portal design */}
       <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[750px] h-[450px] bg-gradient-to-tr from-[#6C63FF]/15 via-purple-500/10 to-teal-400/15 rounded-full blur-3xl pointer-events-none" />
@@ -140,6 +147,21 @@ export default function InternshipTerms() {
             </div>
           </div>
 
+        </div>
+
+        {/* Bottom Right Corner Developer Credit */}
+        <div className="pt-4 pb-2 text-right text-xs text-slate-500">
+          <span>
+            Develop solely by{' '}
+            <a
+              href="https://www.linkedin.com/in/subhankar-priyaranjan-rout-606a211a2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#6C63FF] hover:text-[#5b52e0] font-semibold underline underline-offset-2 transition-colors"
+            >
+              Subhankar Priyaranjan
+            </a>
+          </span>
         </div>
 
       </div>
