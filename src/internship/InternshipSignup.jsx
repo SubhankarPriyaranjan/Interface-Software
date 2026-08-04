@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Terminal, CheckCircle2, User, Mail, Phone, Database, Github, Linkedin, ArrowRight, Sparkles, AlertCircle, FileText, Lock } from 'lucide-react';
+import SEO from '../components/SEO';
 
 export default function InternshipSignup() {
   const navigate = useNavigate();
@@ -188,6 +189,12 @@ export default function InternshipSignup() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pt-28 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
+      <SEO
+        title="Apply for Tech Internship in Bhubaneswar (BBSR) | Interface Software Academy — Infaso Academy"
+        description="Register for the #1 IT & Software Engineering Internship in Bhubaneswar, Odisha. Production projects in Java Fullstack, React, Python, DevOps & Cloud at Infaso Academy."
+        keywords="apply internship bhubaneswar, best internship in bbsr, tech internship registration odisha, interface software academy signup, infaso academy internship application"
+        canonicalUrl="https://infasoacademy.com/internship/signup"
+      />
       {/* Background Matrix/Grid Overlay matching Coming Soon page design */}
       <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-tr from-[#6C63FF]/15 via-purple-500/10 to-teal-400/15 rounded-full blur-3xl pointer-events-none" />
@@ -633,6 +640,21 @@ export default function InternshipSignup() {
           </form>
         )}
 
+      </div>
+
+      {/* Bottom Right Corner Developer Credit */}
+      <div className="max-w-4xl mx-auto pt-6 pb-2 text-right text-xs text-slate-500 relative z-10">
+        <span>
+          Develop solely by{' '}
+          <a
+            href="https://www.linkedin.com/in/subhankar-priyaranjan-rout-606a211a2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#6C63FF] hover:text-[#5b52e0] font-semibold underline underline-offset-2 transition-colors"
+          >
+            Subhankar Priyaranjan
+          </a>
+        </span>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import StudentStories from '../components/StudentStories';
 import FaqSection from '../components/FaqSection';
 import PillButton from '../components/PillButton';
 import { Send } from 'lucide-react';
+import SEO from '../components/SEO';
 
 export default function Home() {
   const [formData, setFormData] = useState({
@@ -54,6 +55,12 @@ Mobile: ${formData.phone || '[Your Mobile Number]'}`;
 
   return (
     <div className="space-y-0">
+      <SEO
+        title="Interface Software Academy — Infaso Academy | Java Fullstack, DevOps & Tech Internship Bhubaneswar"
+        description="Interface Software Academy (Infaso Academy), founded by P.K. Dixit in 2001, is Bhubaneswar Odisha's premier software training institute & IT internship portal. Master Java Fullstack, Python, DevOps, Cloud Computing, and Generative AI."
+        keywords="infasoacademy, infaso academy, interface software, interface software academy, interface software react, java fullstack internship bhubaneswar, devops training odisha, python fullstack course, pk dixit java academy, best internship in bbsr"
+        canonicalUrl="https://infasoacademy.com/"
+      />
       {/* Hero Section */}
       <HeroSlider />
 

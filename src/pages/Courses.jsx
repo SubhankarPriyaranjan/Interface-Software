@@ -4,6 +4,7 @@ import { COURSES_DATA } from '../constants/data';
 import CourseCard from '../components/CourseCard';
 import PillButton from '../components/PillButton';
 import { Check } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const MODULE_TABS = [
   { id: 'core', label: 'Module 1: Core Java' },
@@ -68,6 +69,12 @@ export default function Courses() {
 
   return (
     <div className="min-h-screen bg-slate-50 pt-28">
+      <SEO
+        title="All Software Engineering Courses & IT Training Bhubaneswar | Interface Software Academy — Infaso Academy"
+        description="Explore top IT training courses in Java Fullstack, Python, DevOps, Generative AI & Cloud Computing at Interface Software Academy (Infaso Academy), Bhubaneswar, Odisha."
+        keywords="software courses bhubaneswar, java fullstack training bbsr, devops course odisha, infaso academy courses, interface software academy"
+        canonicalUrl="https://infasoacademy.com/courses"
+      />
       {/* Header Banner */}
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

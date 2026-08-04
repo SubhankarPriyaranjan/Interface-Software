@@ -5,6 +5,8 @@ import {
   Layers, Database, Cloud, GitBranch, Sparkles, Award, Users, BookOpen, ChevronRight, HelpCircle
 } from 'lucide-react';
 
+import SEO from '../components/SEO';
+
 export default function InternshipPage() {
   const [typedCommand, setTypedCommand] = useState('');
   const [selectedTrack, setSelectedTrack] = useState('java');
@@ -23,6 +25,37 @@ export default function InternshipPage() {
     }, 60);
     return () => clearInterval(interval);
   }, []);
+
+  const internshipSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'EducationalOccupationalProgram',
+    name: 'Best Software & IT Internship Program in Bhubaneswar (BBSR)',
+    description: 'Top software engineering internship in Bhubaneswar, Odisha by Interface Software Academy (Infaso Academy). Production-level hands-on training in Java Fullstack, React, Python, DevOps & Cloud Computing.',
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: 'Interface Software Academy (Infaso Academy)',
+      url: 'https://infasoacademy.com'
+    },
+    educationalProgramMode: 'Hybrid / On-site / Remote',
+    offers: {
+      '@type': 'Offer',
+      category: 'Technology Internship & Training',
+      availability: 'https://schema.org/InStock',
+      url: 'https://infasoacademy.com/internship'
+    },
+    location: {
+      '@type': 'Place',
+      name: 'Interface Software Academy',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'A/83, Saheed Nagar, Infront of DDCE (Utkal University)',
+        addressLocality: 'Bhubaneswar',
+        addressRegion: 'Odisha',
+        postalCode: '751007',
+        addressCountry: 'IN'
+      }
+    }
+  };
 
   const tracks = [
     {
@@ -93,6 +126,13 @@ export default function InternshipPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pt-24 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
+      <SEO
+        title="Best Tech & Software Internship in Bhubaneswar (BBSR), Odisha | Interface Software Academy (Infaso Academy)"
+        description="Join the top software engineering & IT internship program in Bhubaneswar, BBSR, Odisha. Master Java Fullstack, React, Python, DevOps & Cloud with hands-on live industry projects at Interface Software Academy (Infaso Academy)."
+        keywords="best internship in bbsr, best internship in bhubaneswar, best tech internship in odisha, best software internship in bhubaneswar, infaso academy, infasoacademy, interface software academy, java fullstack internship bhubaneswar, devops training odisha"
+        canonicalUrl="https://infasoacademy.com/internship"
+        jsonLd={internshipSchema}
+      />
       
       {/* Background Matrix/Grid Overlay matching Coming Soon page design */}
       <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
@@ -366,6 +406,21 @@ export default function InternshipPage() {
             </Link>
           </div>
         </section>
+
+        {/* Bottom Right Corner Developer Credit */}
+        <div className="pt-6 pb-2 text-right text-xs text-slate-500">
+          <span>
+            Develop solely by{' '}
+            <a
+              href="https://www.linkedin.com/in/subhankar-priyaranjan-rout-606a211a2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#6C63FF] hover:text-[#5b52e0] font-semibold underline underline-offset-2 transition-colors"
+            >
+              Subhankar Priyaranjan
+            </a>
+          </span>
+        </div>
 
       </div>
     </div>

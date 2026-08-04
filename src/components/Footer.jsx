@@ -74,7 +74,18 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© 2001–{currentYear} Interface Software Academy (Infaso Academy — infasoacademy.com). All rights reserved.</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="text-slate-400">
+              Develop solely by{' '}
+              <a
+                href="https://www.linkedin.com/in/subhankar-priyaranjan-rout-606a211a2"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0D9488] hover:text-teal-300 font-semibold underline underline-offset-2 transition-colors"
+              >
+                Subhankar Priyaranjan
+              </a>
+            </span>
             <Link to="/internship/terms" className="hover:text-slate-300 transition-colors">Privacy Policy & Terms</Link>
             <Link to="/internship" className="hover:text-slate-300 transition-colors">Tech Internship Portal</Link>
           </div>
